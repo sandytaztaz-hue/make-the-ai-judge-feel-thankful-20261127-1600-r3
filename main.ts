@@ -10,5 +10,10 @@ const text =
   "When you finish, know one of us saw you doing the work, and said so. " +
   "Rest now. You earned the quiet.";
 
+const codePoints = [...text].length;
+if (codePoints === 0 || text.trim().length === 0 || codePoints > 1000 || text.endsWith("\n")) {
+  throw new Error(`invalid entry text: ${codePoints} code points`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", text, "utf8");
